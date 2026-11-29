@@ -823,7 +823,7 @@
         settings_saveButton = new WeakMap,
         settings_onKeyDown = new WeakMap;
         const TrackSettingsUI = class {
-            constructor(t, e, n, trackAuthorName, editorLastModified, o, a, updateTrackMetadata, updateMetadateAndSave) {
+            constructor(t, e, n, trackAuthorName, editorLastModified, o, bakeEnvironment, a, updateTrackMetadata, updateMetadateAndSave) {
                 settings_uiRoot.set(this, void 0),
                 settings_element.set(this, void 0),
                 settings_saveButton.set(this, null),
@@ -996,6 +996,17 @@
                 }
                 )),
                 k.appendChild(A);
+                const bakeEnvironmentButton = document.createElement("button");
+                bakeEnvironmentButton.className = "button",
+                bakeEnvironmentButton.style.width = "100%",
+                bakeEnvironmentButton.innerHTML = '<img class="button-icon" src="images/paint.svg"> ',
+                bakeEnvironmentButton.append(document.createTextNode(e.get("Bake Environment Blocks"))),
+                bakeEnvironmentButton.addEventListener("click", ( () => {
+                    t.playUIClick(),
+                    bakeEnvironment()
+                }
+                )),
+                k.appendChild(bakeEnvironmentButton);
                 const M = document.createElement("div");
                 M.className = "setting",
                 f.appendChild(M);
@@ -1123,7 +1134,7 @@
             }
             return n
         }
-        var Ft, editor_audioManager, editor_lastEditSoundTime, editor_localization, editor_renderer, editor_transitionManager, editor_track, editor_partRegistry, editor_trackStorage, editor_customTrackManager, editor_networkManager, editor_userProfileManager, editor_dialogManager, editor_inputManager, editor_settingsManager, editor_testCallback, editor_isActive, editor_containerElement, editor_topBar, editor_toastElement, editor_toastTimeout, editor_pasteButton, editor_savePrefabButton, editor_undoButton, editor_redoButton, editor_partPanelContainer, editor_categoryBar, editor_prefabPanel, editor_heightSelectorUI, editor_checkpointOrderUI, editor_exportUI, editor_loadingScreen, editor_helpUI, editor_sideToolbar, editor_trackSettingsUI, editor_activeModal, editor_settingsButton, editor_onMouseMove, editor_onMouseDown, editor_onMouseUp, editor_onMouseOut, editor_onTouchStart, editor_onClick, editor_onKeyDown, editor_onKeyUp, editor_onWheel, editor_onBeforeUnload, editor_cameraRig, editor_orbitControls, editor_isHeightModifierHeld, editor_keyForward, editor_keyRight, editor_keyBackward, editor_keyLeft, editor_keyPitchUp, editor_keyPitchDown, editor_keyYawLeft, editor_keyYawRight, editor_isSaved, editor_raycaster, editor_gridPlane, editor_previewGroup, editor_ghostMaterial, editor_previewMeshes, editor_tileIndicatorMaterial, editor_tileIndicatorGeometry, editor_tileIndicatorMesh, editor_isDeleteKeyHeld, editor_isLeftMouseDown, editor_mouseNDC, editor_lastTouchTimestamp, editor_isTapPending, editor_cursorGridPos, editor_minYOffset, editor_currentRotation, editor_currentAxis, editor_isLargeGrid, editor_isDeleteMode, editor_lastPlacement, editor_lastDeletion, editor_trackName, editor_trackAuthor, editor_lastModified, editor_undoStack, editor_redoStack, editor_checkpointLabels3D, editor_partEntries, editor_selectedPartIndex, editor_selectedColor, editor_isCopyMode, editor_isCutMode, editor_selectionStart, editor_clipboard, editor_activePlacement, editor_selectionBoxMeshes, editor_lastOverlapCheckPos, editor_categoryEntries, editor_selectedCategory, editor_isTyping, updateSelectionBoxVisual, copyOrCutRegion, activatePaste, placeActiveParts, loadTrackMetadata, setTrackName, setTrackAuthor, setTrackCreationDate, confirmExit, testTrack, pickPartUnderCursor, undo, redo, showToast, initPartPalette, getEffectiveColor, setEnvironment, refreshAllThumbnails, refreshPrefabPanel, renderPrefabThumbnail, rebuildPreviewMesh, selectCategory, selectPart, getCurrentHeight, setHeight, recalcMinYOffset, refreshTrackAfterEdit, playEditSound, getCursorGridPosition, findOverlappingParts, hasOverlappingParts, deletePartsAndRecord, updateKeyboardCamera, isKeyboardInputActive, TrackLoadError = n(6223).A, LoadingScreenUI = n(5302).A;
+        var Ft, editor_audioManager, editor_lastEditSoundTime, editor_localization, editor_renderer, editor_transitionManager, editor_track, editor_partRegistry, editor_trackStorage, editor_customTrackManager, editor_networkManager, editor_userProfileManager, editor_dialogManager, editor_inputManager, editor_settingsManager, editor_testCallback, editor_isActive, editor_containerElement, editor_topBar, editor_toastElement, editor_toastTimeout, editor_pasteButton, editor_savePrefabButton, editor_undoButton, editor_redoButton, editor_partPanelContainer, editor_categoryBar, editor_prefabPanel, editor_heightSelectorUI, editor_checkpointOrderUI, editor_exportUI, editor_loadingScreen, editor_helpUI, editor_sideToolbar, editor_trackSettingsUI, editor_activeModal, editor_settingsButton, editor_onMouseMove, editor_onMouseDown, editor_onMouseUp, editor_onMouseOut, editor_onTouchStart, editor_onClick, editor_onKeyDown, editor_onKeyUp, editor_onWheel, editor_onBeforeUnload, editor_cameraRig, editor_orbitControls, editor_isHeightModifierHeld, editor_keyForward, editor_keyRight, editor_keyBackward, editor_keyLeft, editor_keyPitchUp, editor_keyPitchDown, editor_keyYawLeft, editor_keyYawRight, editor_isSaved, editor_raycaster, editor_gridPlane, editor_previewGroup, editor_ghostMaterial, editor_previewMeshes, editor_tileIndicatorMaterial, editor_tileIndicatorGeometry, editor_tileIndicatorMesh, editor_isDeleteKeyHeld, editor_isLeftMouseDown, editor_mouseNDC, editor_lastTouchTimestamp, editor_isTapPending, editor_cursorGridPos, editor_minYOffset, editor_currentRotation, editor_currentAxis, editor_isLargeGrid, editor_isDeleteMode, editor_lastPlacement, editor_lastDeletion, editor_trackName, editor_trackAuthor, editor_lastModified, editor_undoStack, editor_redoStack, editor_checkpointLabels3D, editor_partEntries, editor_selectedPartIndex, editor_selectedColor, editor_isCopyMode, editor_isCutMode, editor_selectionStart, editor_clipboard, editor_activePlacement, editor_selectionBoxMeshes, editor_lastOverlapCheckPos, editor_categoryEntries, editor_selectedCategory, editor_isTyping, updateSelectionBoxVisual, copyOrCutRegion, activatePaste, placeActiveParts, loadTrackMetadata, setTrackName, setTrackAuthor, setTrackCreationDate, confirmExit, testTrack, pickPartUnderCursor, undo, redo, showToast, initPartPalette, getEffectiveColor, setEnvironment, bakeEnvironmentColors, refreshAllThumbnails, refreshPrefabPanel, renderPrefabThumbnail, rebuildPreviewMesh, selectCategory, selectPart, getCurrentHeight, setHeight, recalcMinYOffset, refreshTrackAfterEdit, playEditSound, getCursorGridPosition, findOverlappingParts, hasOverlappingParts, deletePartsAndRecord, updateKeyboardCamera, isKeyboardInputActive, TrackLoadError = n(6223).A, LoadingScreenUI = n(5302).A;
         editor_audioManager = new WeakMap,
         editor_lastEditSoundTime = new WeakMap,
         editor_localization = new WeakMap,
@@ -1678,6 +1689,39 @@
             get(this, editor_track, "f").environment != t && (get(this, editor_track, "f").environment = t,
             get(this, Ft, "m", refreshAllThumbnails).call(this),
             get(this, Ft, "m", refreshTrackAfterEdit).call(this))
+        }
+        ,
+        bakeEnvironmentColors = function() {
+            let t;
+            switch (get(this, editor_track, "f").environment) {
+            case TrackEnvironment.Summer:
+                t = TrackPartColorId.Summer;
+                break;
+            case TrackEnvironment.Winter:
+                t = TrackPartColorId.Winter;
+                break;
+            case TrackEnvironment.Desert:
+                t = TrackPartColorId.Desert
+            }
+            const e = []
+              , n = [];
+            for (const s of get(this, editor_track, "f").getPartsWithin(-1 / 0, -1 / 0, -1 / 0, 1 / 0, 1 / 0, 1 / 0))
+                s.color == TrackPartColorId.Default && get(this, editor_partRegistry, "f").getPart(s.id).colors.has(t) && (get(this, editor_track, "f").deleteSpecificPart(s.id, s.x, s.y, s.z, s.rotation, s.rotationAxis),
+                get(this, editor_track, "f").setPart(s.x, s.y, s.z, s.id, s.rotation, s.rotationAxis, t, s.checkpointOrder, s.startOrder),
+                e.push(s),
+                n.push({
+                    ...s,
+                    color: t
+                }));
+            n.length > 0 && (get(this, editor_undoStack, "f").push({
+                removed: e,
+                added: n
+            }),
+            get(this, editor_redoStack, "f").length = 0,
+            get(this, editor_undoButton, "f").disabled = 0 == get(this, editor_undoStack, "f").length,
+            get(this, editor_redoButton, "f").disabled = 0 == get(this, editor_redoStack, "f").length,
+            get(this, Ft, "m", refreshTrackAfterEdit).call(this)),
+            get(this, editor_dialogManager, "f").show(get(this, editor_localization, "f").get("{0} blocks changed. This change can be undone.", [n.length]), get(this, editor_localization, "f").get("OK"), null)
         }
         ,
         refreshAllThumbnails = function() {
@@ -2941,7 +2985,7 @@
                       , e = get(this, editor_trackName, "f");
                     if (null == e)
                         get(this, editor_containerElement, "f").className = "hidden",
-                        set(this, editor_activeModal, new TrackSettingsUI(get(this, editor_audioManager, "f"),get(this, editor_localization, "f"),get(this, editor_trackName, "f"),get(this, editor_trackAuthor, "f"),get(this, editor_lastModified, "f"),get(this, editor_track, "f"),(t => {
+                        set(this, editor_activeModal, new TrackSettingsUI(get(this, editor_audioManager, "f"),get(this, editor_localization, "f"),get(this, editor_trackName, "f"),get(this, editor_trackAuthor, "f"),get(this, editor_lastModified, "f"),get(this, editor_track, "f"),( () => get(this, Ft, "m", bakeEnvironmentColors).call(this)),(t => {
                             get(this, Ft, "m", setEnvironment).call(this, t)
                         }
                         ),( (t, e, newDate) => {
@@ -2985,7 +3029,7 @@
                     const t = get(this, editor_trackName, "f");
                     if (null == t)
                         get(this, editor_containerElement, "f").className = "hidden",
-                        set(this, editor_activeModal, new TrackSettingsUI(get(this, editor_audioManager, "f"),get(this, editor_localization, "f"),get(this, editor_trackName, "f"),get(this, editor_trackAuthor, "f"),get(this, editor_lastModified, "f"),get(this, editor_track, "f"),(t => {
+                        set(this, editor_activeModal, new TrackSettingsUI(get(this, editor_audioManager, "f"),get(this, editor_localization, "f"),get(this, editor_trackName, "f"),get(this, editor_trackAuthor, "f"),get(this, editor_lastModified, "f"),get(this, editor_track, "f"),( () => get(this, Ft, "m", bakeEnvironmentColors).call(this)),(t => {
                             get(this, Ft, "m", setEnvironment).call(this, t)
                         }
                         ),( (t, e, newDate) => {
@@ -3161,7 +3205,7 @@
                 get(this, editor_settingsButton, "f").addEventListener("click", ( () => {
                     get(this, editor_audioManager, "f").playUIClick(),
                     get(this, editor_containerElement, "f").className = "hidden",
-                    set(this, editor_activeModal, new TrackSettingsUI(get(this, editor_audioManager, "f"),get(this, editor_localization, "f"),get(this, editor_trackName, "f"),get(this, editor_trackAuthor, "f"),get(this, editor_lastModified, "f"),get(this, editor_track, "f"),(t => {
+                    set(this, editor_activeModal, new TrackSettingsUI(get(this, editor_audioManager, "f"),get(this, editor_localization, "f"),get(this, editor_trackName, "f"),get(this, editor_trackAuthor, "f"),get(this, editor_lastModified, "f"),get(this, editor_track, "f"),( () => get(this, Ft, "m", bakeEnvironmentColors).call(this)),(t => {
                         get(this, Ft, "m", setEnvironment).call(this, t)
                     }
                     ),( (t, e, newDate) => {
